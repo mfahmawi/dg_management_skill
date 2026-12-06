@@ -11,7 +11,10 @@ public sealed class HealthEndpointTests(WebApplicationFactory<Program> factory)
     [Fact]
     public async Task Get_health_returns_ok()
     {
-        var client = factory.CreateClient();
+        // Health does not touch the database, so this test needs no SQL Server.
+        var client = factory
+            .WithWebHostBuilder(b => b.UseSetting("Database:MigrateOnStartup", "false"))
+            .CreateClient();
 
         var response = await client.GetAsync("/api/health");
 
