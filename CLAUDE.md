@@ -4,7 +4,7 @@ Read `SPEC.md` before any feature work. It is the source of truth for scope, rul
 Build one slice at a time. Do not start the next slice unless asked.
 
 ## Stack
-- **API**: ASP.NET Core (.NET 8), minimal APIs, EF Core + SQL Server
+- **API**: ASP.NET Core (.NET 10), minimal APIs, EF Core + SQL Server
 - **Web**: React + TypeScript + Vite, React Router, TanStack Query, Tailwind CSS
 - **Tests**: xUnit + WebApplicationFactory (API, integration-first); Vitest + Testing Library (web)
 
