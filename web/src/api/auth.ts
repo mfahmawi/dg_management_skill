@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { getJson } from './client'
+import { getDevUserId } from './devUser'
 
 export type Role = 'Engineer' | 'Manager' | 'Admin'
 
@@ -24,12 +25,15 @@ export function useDevUsers() {
   })
 }
 
-/** The signed-in user. Pass the chosen dev user id so each user has its own cache entry. */
-export function useMe(devUserId: number | null) {
+/** The signed-in user, or null when nobody is chosen. Switching user resets this query. */
+export function useMe() {
   return useQuery({
-    queryKey: ['me', devUserId],
-    queryFn: ({ signal }) => getJson<Me>('/api/me', signal),
-    enabled: devUserId !== null,
+    queryKey: ['me'],
+    queryFn: ({ signal }) => (getDevUserId() === null ? null : getJson<Me>('/api/me', signal)),
     retry: false,
   })
+}
+
+export function hasRole(me: Me | null | undefined, role: Role): boolean {
+  return me?.roles.includes(role) ?? false
 }

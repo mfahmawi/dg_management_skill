@@ -8,14 +8,14 @@ export function UserPicker() {
   const queryClient = useQueryClient()
   const [userId, setUserId] = useState<number | null>(getDevUserId)
   const users = useDevUsers()
-  const me = useMe(userId)
+  const me = useMe()
 
   function choose(value: string) {
     const id = value === '' ? null : Number(value)
     setDevUserId(id)
     setUserId(id)
-    // Drop the previous user's data so it is never shown to the next one.
-    queryClient.removeQueries({ predicate: (q) => q.queryKey[0] !== 'dev-auth' })
+    // Drop the previous user's data so it is never shown to the next one, then reload as the new user.
+    void queryClient.resetQueries({ predicate: (q) => q.queryKey[0] !== 'dev-auth' })
   }
 
   if (users.isError) {
