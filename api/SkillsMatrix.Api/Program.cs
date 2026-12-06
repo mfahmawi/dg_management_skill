@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using SkillsMatrix.Api.Auth;
 using SkillsMatrix.Api.Data;
 using SkillsMatrix.Api.Data.Seed;
+using SkillsMatrix.Api.Features.Catalog;
 using SkillsMatrix.Api.Features.DevAuth;
 using SkillsMatrix.Api.Features.Health;
 using SkillsMatrix.Api.Features.Me;
@@ -16,6 +17,8 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<DevDataSeeder>();
 builder.Services.AddProblemDetails();
+// .NET 10 built-in minimal API validation (DataAnnotations on request records -> 400 ValidationProblem).
+builder.Services.AddValidation();
 builder.AddAppAuth();
 
 var app = builder.Build();
@@ -30,6 +33,7 @@ app.UseAuthorization();
 app.MapHealthEndpoints();
 app.MapDevAuthEndpoints(app.Configuration);
 app.MapMeEndpoints();
+app.MapCatalogEndpoints();
 
 await app.RunAsync();
 
