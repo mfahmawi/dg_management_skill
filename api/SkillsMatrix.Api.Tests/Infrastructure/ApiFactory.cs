@@ -1,7 +1,9 @@
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.Configuration;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using SkillsMatrix.Api.Auth;
 using SkillsMatrix.Api.Data;
 using Testcontainers.MsSql;
 
@@ -32,6 +34,17 @@ public sealed class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
             ["ConnectionStrings:SkillsMatrix"] = _sql.GetConnectionString(),
             ["Database:MigrateOnStartup"] = "true",
         }));
+    }
+
+    /// <summary>An HTTP client signed in (dev login) as the seeded employee with this email.</summary>
+    public async Task<HttpClient> CreateClientAsAsync(string email)
+    {
+        var (scope, db) = CreateDb();
+        await using var _ = scope;
+        var id = await db.Employees.Where(e => e.Email == email).Select(e => e.Id).SingleAsync();
+        var client = CreateClient();
+        client.DefaultRequestHeaders.Add(DevAuthHandler.HeaderName, id.ToString());
+        return client;
     }
 
     /// <summary>A scope with its own AppDbContext. Dispose it after the test.</summary>
