@@ -30,6 +30,15 @@ dotnet ef migrations add <Name> --project SkillsMatrix.Api --output-dir Data/Mig
 
 To start from a clean database: `dotnet ef database drop --project SkillsMatrix.Api`, then `dotnet run`.
 
+## Dev login (Development only)
+There is no real login until slice 9. In Development the top bar has a
+"Signed in as" dropdown: pick a seeded person and the web app sends their id
+in the `X-Dev-User` header. Roles: everyone is Engineer; Omar Khalil is Manager
+(he has direct reports); Maya Hamdan is Admin (`DevAuth:AdminEmails` in
+appsettings.Development.json). Outside Development dev login is off, and the
+app refuses to start if `DevAuth:Enabled` is true. Every endpoint needs a
+signed-in user unless it opts out (only `/api/health` and `/api/dev-auth/users`).
+
 ## Run
 ```bash
 # API on http://localhost:5237
