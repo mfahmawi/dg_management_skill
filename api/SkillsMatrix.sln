@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SkillsMatrix.Api", "SkillsMatrix.Api\SkillsMatrix.Api.csproj", "{BBEF1656-ABB1-4038-ACC1-E6E19EE23906}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SkillsMatrix.Api.Tests", "SkillsMatrix.Api.Tests\SkillsMatrix.Api.Tests.csproj", "{736FA0ED-2C3C-4CC6-80C7-8ADF3A7BCA14}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{BBEF1656-ABB1-4038-ACC1-E6E19EE23906}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BBEF1656-ABB1-4038-ACC1-E6E19EE23906}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BBEF1656-ABB1-4038-ACC1-E6E19EE23906}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BBEF1656-ABB1-4038-ACC1-E6E19EE23906}.Release|Any CPU.Build.0 = Release|Any CPU
+		{736FA0ED-2C3C-4CC6-80C7-8ADF3A7BCA14}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{736FA0ED-2C3C-4CC6-80C7-8ADF3A7BCA14}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{736FA0ED-2C3C-4CC6-80C7-8ADF3A7BCA14}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{736FA0ED-2C3C-4CC6-80C7-8ADF3A7BCA14}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
